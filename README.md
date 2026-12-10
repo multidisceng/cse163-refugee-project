@@ -51,3 +51,7 @@ How to run the Code (all visualizations created from these python files will aut
 4. Run wa_immigrant_map.py and wa_population_map.py to get the two maps comparing immigrants vs. total population per worksource location by county
 
 5. Run make_applicants_map.py and make_strain_map.py to get the two maps about dshs applicants per county and their relation to worksource locations and strain
+
+6. Run eda_test.py to make sure it all works right.
+
+7. View all the new visualizations saved to your console to see results!
