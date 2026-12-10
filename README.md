@@ -6,6 +6,7 @@ Necessary Downloads:
   -	Worksource_locs.csv
   -	wa_counties.geojson
   -	wa_applicants_dshs_oct2023_sep2024.csv
+  
   Python Libraries to import (they will all be already imported for you in the python files):
   -	Import pandas
   -	Import folium
