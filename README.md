@@ -1,6 +1,7 @@
 Necessary Downloads:
+  
   Datasets:
-  -	
+  -	refugees_wa_vs_us_long.csv
   -	County_pop.csv 
   -	Worksource_locs.csv
   -	wa_counties.geojson
@@ -36,9 +37,10 @@ File Descriptions:
 - eda_test.py - tests the rest of the code to insure that it works properly
 
 
+
 How to run the Code (all visualizations created from these python files will automatically save to your console):
 
-Step 0: Make sure all necessary csv's and the geojson file are uploaded into your console
+  Step 0: Make sure all necessary csv's and the geojson file are uploaded into your console
 
 1. Run all the dataset merging files (merge_worksource_dshs.py, merge_worksource_immigrants.py) to have all necessary merged datasets ready to go
 
