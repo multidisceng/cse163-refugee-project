@@ -1,29 +1,29 @@
 """
 Folium map: WA counties colored by number of newly arrived refugee/humanitarian
 applicants (DSHS, Oct 2023 - Sep 2024), shown in bins.
-Input (same folder): MERGED_applicants_worksource.csv (County, Bin, Strain_Bin)
+Input (same folder): MERGED_worksource_applicants.csv (County, Bin, Strain_Bin)
 Output: wa_applicants_map.html
 """
 import json
-import urllib.request
 
 import folium
 import pandas as pd
 
-INPUT_FILE = "MERGED_applicants_worksource.csv"
+INPUT_FILE = "MERGED_worksource_applicants.csv"
 OUTPUT_FILE = "wa_applicants_map.html"
-GEOJSON_URL = "https://raw.githubusercontent.com/plotly/datasets/master/geojson-counties-fips.json"
+BOUNDARIES_FILE = "wa_counties.geojson"
 
 # Applicant bins, lightest to darkest green (No applicants is grey)
 BIN_COLORS = {
     "No applicants": "#DADADA",
-    "1 - 9":         "#EDF8E9",
-    "10 - 50":       "#C7E9C0",
-    "51 - 100":      "#A1D99B",
-    "101 - 200":     "#74C476",
-    "201 - 500":     "#41AB5D",
-    "501 - 2,000":   "#238B45",
-    "Over 2,000":    "#00441B",
+    "1 - 50 (count unreported)": "#FFF0C2",
+    "1 - 9": "#EDF8E9",
+    "10 - 50": "#C7E9C0",
+    "51 - 100": "#A1D99B",
+    "101 - 200": "#74C476",
+    "201 - 500": "#41AB5D",
+    "501 - 2,000": "#238B45",
+    "Over 2,000": "#00441B",
 }
 
 
@@ -34,10 +34,8 @@ def load_counties():
 
 def load_boundaries(bins):
     """Washington counties as GeoJSON, with each county's bin attached."""
-    with urllib.request.urlopen(GEOJSON_URL) as r:
-        us = json.load(r)
-    wa = {"type": "FeatureCollection",
-          "features": [f for f in us["features"] if str(f["id"]).startswith("53")]}
+    with open(BOUNDARIES_FILE, encoding="utf-8") as boundaries:
+        wa = json.load(boundaries)
     for f in wa["features"]:
         f["properties"]["Applicants"] = bins[f["properties"]["NAME"]]
     return wa
@@ -49,7 +47,8 @@ def style(feature):
 
 
 def build_map(wa):
-    m = folium.Map(location=[47.4, -120.7], zoom_start=7, tiles="OpenStreetMap")
+    m = folium.Map(location=[47.4, -120.7],
+                   zoom_start=7, tiles="OpenStreetMap")
     folium.GeoJson(
         wa, name="Applicants by county", style_function=style,
         highlight_function=lambda f: {"weight": 3, "color": "#000000"},
@@ -62,19 +61,29 @@ def build_map(wa):
 def add_legend(m):
     rows = ""
     for label, color in reversed(list(BIN_COLORS.items())):
-        rows += (f'<div style="display:flex;gap:8px;align-items:center;margin:3px 0;">'
-                 f'<span style="flex:none;width:16px;height:16px;background:{color};border:1px solid #777;"></span>'
-                 f'<span>{label}</span></div>')
-    legend = f"""
-    <div style="position:fixed;bottom:25px;left:25px;z-index:9999;background:white;max-width:270px;
-                padding:10px 12px;border:1px solid #999;border-radius:4px;font:12px sans-serif;">
-      <b style="font-size:13px;">Newly arrived applicants</b><br>
-      <span style="color:#444;">Refugee/humanitarian applicants for DSHS services
-      by county of residence, Oct 2023 - Sep 2024.</span>
-      <div style="margin-top:6px;">{rows}</div>
-      <div style="color:#444;margin-top:6px;">Counties with 1 - 9 applicants are hidden by DSHS
-      to protect privacy, so they are shown as a range.</div>
-    </div>"""
+        rows += ((
+            '<div style="display:flex;gap:8px;align-items:center;'
+            'margin:3px 0;"><span style="flex:none;width:16px;height:16px;'
+            'background:'
+            f'{color}'
+            ';border:1px solid #777;"></span><span>'
+            f'{label}'
+            '</span></div>'
+        ))
+    legend = (
+        '\n    <div style="position:fixed;bottom:25px;left:25px;'
+        'z-index:9999;background:white;max-width:270px;\n                '
+        'padding:10px 12px;border:1px solid #999;border-radius:4px;'
+        'font:12px sans-serif;">\n      <b style="font-size:13px;">Newly '
+        'arrived applicants</b><br>\n      <span style="color:#444;'
+        '">Refugee/humanitarian applicants for DSHS services\n      by '
+        'county of residence, Oct 2023 - Sep 2024.</span>\n      <div '
+        'style="margin-top:6px;">'
+        f'{rows}'
+        '</div>\n      <div style="color:#444;margin-top:6px;">Counties '
+        'with an asterisk on the DSHS map keep its published 1 - 50 range.'
+        '</div>\n    </div>'
+    )
     m.get_root().html.add_child(folium.Element(legend))
 
 

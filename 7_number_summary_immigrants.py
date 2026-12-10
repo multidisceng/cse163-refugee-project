@@ -11,7 +11,10 @@ def load_data(path: str) -> pd.DataFrame:
 
 
 def convert_percent_columns(data: pd.DataFrame) -> pd.DataFrame:
-    """Turn text columns like '24.5%' into numbers (24.5) so they can be summarized."""
+    """
+    Turn text columns like '24.5%' into numbers (24.5) so they can be
+    summarized.
+    """
     data = data.copy()
     for column in data.columns:
         if pd.api.types.is_numeric_dtype(data[column]):
@@ -19,7 +22,8 @@ def convert_percent_columns(data: pd.DataFrame) -> pd.DataFrame:
         values = data[column].dropna().astype(str).str.strip()
         if len(values) > 0 and values.str.endswith("%").all():
             data[column] = pd.to_numeric(
-                data[column].astype(str).str.rstrip("%").str.strip(), errors="coerce"
+                data[column].astype(str).str.rstrip("%").str.strip(),
+                errors="coerce",
             )
     return data
 
@@ -37,7 +41,8 @@ def seven_number_summary(series: pd.Series) -> pd.Series:
     """
     return pd.Series({
         "Mean": series.mean(),
-        "Standard deviation": series.std(),  # sample std (ddof=1), pandas default
+        # sample std (ddof=1), pandas default
+        "Standard deviation": series.std(),
         "Minimum": series.min(),
         "First quartile (Q1)": series.quantile(0.25),
         "Median": series.median(),
@@ -48,7 +53,8 @@ def seven_number_summary(series: pd.Series) -> pd.Series:
 
 def summarize_all(data: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
     """Build one table with a seven-number summary column for each variable."""
-    return pd.DataFrame({column: seven_number_summary(data[column]) for column in columns})
+    return pd.DataFrame({column: seven_number_summary(
+        data[column]) for column in columns})
 
 
 def main() -> None:
