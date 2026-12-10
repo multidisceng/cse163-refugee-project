@@ -40,7 +40,7 @@ File Descriptions:
 
 How to run the Code (all visualizations created from these python files will automatically save to your console):
 
-  Step 0: Make sure all necessary csv's and the geojson file are uploaded into your console
+0. Make sure all necessary csv's and the geojson file are uploaded into your console
 
 1. Run all the dataset merging files (merge_worksource_dshs.py, merge_worksource_immigrants.py) to have all necessary merged datasets ready to go
 
