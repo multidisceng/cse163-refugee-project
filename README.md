@@ -1,13 +1,11 @@
-Necessary Downloads:
-  
-  Datasets:
+Necessary Downloads | Datasets:
   -	refugees_wa_vs_us_long.csv
   -	County_pop.csv 
   -	Worksource_locs.csv
   -	wa_counties.geojson
   -	wa_applicants_dshs_oct2023_sep2024.csv
   
-  Python Libraries to import (they will all be already imported for you in the python files):
+  Necessary Downloads | Python Libraries (they will all already be imported for you in the python files you run):
   -	Import pandas
   -	Import folium
   -	Import json
